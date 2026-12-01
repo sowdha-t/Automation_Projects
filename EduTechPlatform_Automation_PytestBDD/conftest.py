@@ -25,6 +25,8 @@ def driver(request):
     if browser == "chrome":
         options = ChromeOptions()
         options.page_load_strategy = "eager"
+        options.add_argument("--disable-gpu")
+        options.add_argument("--disable-extensions")
         if headless:
             options.add_argument("--headless=new")
         driver = webdriver.Chrome(options=options)

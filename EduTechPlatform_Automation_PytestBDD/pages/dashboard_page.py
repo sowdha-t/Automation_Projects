@@ -1,3 +1,4 @@
+from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
@@ -32,7 +33,10 @@ class DashboardPage(BasePage):
 
     def click_sign_out_button(self):
         self.click_element(self.__profile_image)
-        self.click_element(self.__profile_sign_out)
+        sign_out_button = self.find_presence_of_element(self.__profile_sign_out)
+        # Trigger native DOM click (caught by Qwik's on:click handler) for handling flaky test
+        self.driver.execute_script("arguments[0].click();", sign_out_button)
+
 
     def check_login_displayed(self):
         return self.find_visible(self.__login_button)
