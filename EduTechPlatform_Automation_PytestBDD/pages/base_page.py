@@ -27,6 +27,9 @@ class BasePage:
     def find_visible(self,locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
 
+    def wait_for_visiblity_of_all_elements(self,locator):
+        return self.wait.until(EC.visibility_of_all_elements_located(locator))
+
     #-----------------Basic Click and Type Operations------------------
 
     def type_text(self,locator,text):

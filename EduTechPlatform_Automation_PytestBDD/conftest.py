@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 
+from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 from utils.config_reader import ConfigReader
 from pages.home_page import HomePage
@@ -23,6 +24,7 @@ def driver(request):
     driver = None
     if browser == "chrome":
         options = ChromeOptions()
+        options.page_load_strategy = "eager"
         if headless:
             options.add_argument("--headless=new")
         driver = webdriver.Chrome(options=options)
@@ -63,3 +65,7 @@ def valid_credentials():
     if not valid_email or not valid_pswd:
         pytest.fail("valid email and pswd credentials are missing in .env file")
     return valid_email,valid_pswd
+
+@pytest.fixture(scope="function")
+def dashboard_page(driver):
+    return DashboardPage(driver)
