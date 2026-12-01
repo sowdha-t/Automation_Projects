@@ -1,0 +1,38 @@
+import os
+from utils.config_reader import ConfigReader
+from selenium import webdriver
+import pytest
+from dotenv import load_dotenv
+load_dotenv()
+
+@pytest.fixture(scope="session")
+def get_config():
+    return ConfigReader()
+
+@pytest.fixture(scope="function")
+def driver(get_config):
+    browser = get_config.get("settings","browser")
+    base_url = get_config.get("urls","base_url")
+    if browser == "chrome":
+        driver = webdriver.Chrome()
+    elif browser == "firefox":
+        driver = webdriver.Firefox()
+    else:
+        raise ValueError(f"Unsupported browser: {browser}")
+
+    try:
+        driver.get(base_url)
+        driver.maximize_window()
+        yield driver
+    finally:
+        driver.quit()
+
+
+@pytest.fixture(scope="session")
+def valid_admin_credentials():
+    valid_user = os.getenv("ADMIN_USER")
+    valid_password = os.getenv("ADMIN_PASSWORD")
+    if not valid_user or not valid_password:
+        pytest.fail("Valid Credentials are not provided in the env file")
+    return valid_user, valid_password
+
