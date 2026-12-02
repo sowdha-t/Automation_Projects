@@ -1,8 +1,14 @@
 from pages.dashboard_page import DashboardPage
 import pytest
+from pathlib import Path
+from utils.json_reader import JsonReader
+
+menu_item_data_file_path = Path(__file__).resolve().parent.parent / "test-data" / "menu-item-data.json"
+menu_item_data = JsonReader.read_json(menu_item_data_file_path)
+admin_user_menu_list = menu_item_data["admin_menu_items"]
 
 @pytest.mark.wip
-@pytest.mark.parametrize("menu_list",[["Admin","PIM","Leave","Time","Recruitment","My Info","Performance","Dashboard"]])
+@pytest.mark.parametrize("menu_list",[admin_user_menu_list],ids=["admin_user"])
 def test_menu_items_verification(logged_in_user,menu_list):
     dashboard_page = DashboardPage(logged_in_user)
     expected_menu_list = menu_list
