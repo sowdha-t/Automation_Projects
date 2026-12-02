@@ -1,4 +1,6 @@
 import os
+
+from pages.login_page import LoginPage
 from utils.config_reader import ConfigReader
 from selenium import webdriver
 import pytest
@@ -36,3 +38,10 @@ def valid_admin_credentials():
         pytest.fail("Valid Credentials are not provided in the env file")
     return valid_user, valid_password
 
+@pytest.fixture(scope="function")
+def logged_in_user(driver,valid_admin_credentials):
+    username , password = valid_admin_credentials[0],valid_admin_credentials[1]
+    print(f"Logging in as user: {username}")
+    login_page = LoginPage(driver)
+    login_page.login(username,password)
+    return driver
