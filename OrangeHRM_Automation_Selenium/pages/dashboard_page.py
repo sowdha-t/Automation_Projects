@@ -10,6 +10,7 @@ class DashboardPage(BasePage):
         # locators
         # Menu bar list
         self._menu_bar_items = (By.CSS_SELECTOR, ".oxd-main-menu span")
+        self._page_header_title = (By.CSS_SELECTOR, "div.oxd-topbar-header-title h6")
 
     def get_menu_item_list(self):
         menu_item_elements = self.get_list_of_elements(self._menu_bar_items)
@@ -22,6 +23,10 @@ class DashboardPage(BasePage):
         xpath_for_locator = f"//a[contains(@class,'oxd-main-menu-item')][.//span[normalize-space()='{menu_name}']]"
         print(xpath_for_locator)
         return (By.XPATH, xpath_for_locator)
+
+    def click_menu_item(self, menu_name):
+        locator = self.get_menu_item_locator(menu_name)
+        self.wait.until(EC.element_to_be_clickable(locator)).click()
 
     def verify_menu_items_visibility_clickability(self,expected_menu_item_list):
         menu_items_status = {}
@@ -48,3 +53,10 @@ class DashboardPage(BasePage):
             }
 
         return menu_items_status
+
+    def verify_navigation_url(self, expected_url):
+        self.wait.until(EC.url_contains(expected_url))
+
+    def get_page_header_title(self):
+        locator = self.find_visible(self._page_header_title)
+        return locator.text
