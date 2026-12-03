@@ -23,7 +23,7 @@ def test_menu_items_verification(logged_in_user,menu_list):
         assert status["is_visible"], f"{menu_name} is not visible"
         assert status["is_clickable"], f"{menu_name} is not clickable"
 
-@pytest.mark.wip
+
 @pytest.mark.parametrize("admin_user_navigation_data",admin_user_navigation_data,ids=lambda x:x["menu_name"])
 def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data):
     dashboard_page = DashboardPage(logged_in_user)
@@ -34,9 +34,17 @@ def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data)
     assert admin_user_navigation_data["expected_url"] in dashboard_page.driver.current_url, \
         f"Expected url:{admin_user_navigation_data['expected_url']} is not in the navigation url"
 
-    """ Am Commenting out - as this is extra validation which i feel not required for this TC"""
     page_header_title = dashboard_page.get_page_header_title()
     print(f"page_header_title: {page_header_title}")
     assert page_header_title.strip() == admin_user_navigation_data["expected_header"], \
         f"Expected header title:{admin_user_navigation_data["expected_header"]} is not in the header of the page"
+
+@pytest.mark.smoke
+def test_verify_logout_functionality(logged_in_user):
+    dashboard_page = DashboardPage(logged_in_user)
+    profile_name = dashboard_page.get_profile_name_in_dashboard()
+    print(f"profile_name: {profile_name}")
+    dashboard_page.click_logout_link()
+    dashboard_page.verify_navigation_url("/login")
+    assert "login" in dashboard_page.driver.current_url
 

@@ -11,6 +11,9 @@ class DashboardPage(BasePage):
         # Menu bar list
         self._menu_bar_items = (By.CSS_SELECTOR, ".oxd-main-menu span")
         self._page_header_title = (By.CSS_SELECTOR, "div.oxd-topbar-header-title h6")
+        #dashboard profile name
+        self._profile_name_in_dashboard = (By.CSS_SELECTOR, "p.oxd-userdropdown-name")
+        self._logout_link = (By.LINK_TEXT,'Logout')
 
     def get_menu_item_list(self):
         menu_item_elements = self.get_list_of_elements(self._menu_bar_items)
@@ -60,3 +63,11 @@ class DashboardPage(BasePage):
     def get_page_header_title(self):
         locator = self.find_visible(self._page_header_title)
         return locator.text
+
+    def get_profile_name_in_dashboard(self):
+        locator = self.find_visible(self._profile_name_in_dashboard)
+        return locator.text
+
+    def click_logout_link(self):
+        self.click(self._profile_name_in_dashboard)
+        self.click(self._logout_link)

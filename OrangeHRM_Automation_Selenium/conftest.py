@@ -38,6 +38,13 @@ def valid_admin_credentials():
         pytest.fail("Valid Credentials are not provided in the env file")
     return valid_user, valid_password
 
+@pytest.fixture(scope="session")
+def new_emp_password():
+    new_emp_password = os.getenv("NEW_EMP_PASSWORD")
+    if not new_emp_password:
+        pytest.fail("New Employee Password not provided in the env file")
+    return new_emp_password
+
 @pytest.fixture(scope="function")
 def logged_in_user(driver,valid_admin_credentials):
     username , password = valid_admin_credentials[0],valid_admin_credentials[1]
