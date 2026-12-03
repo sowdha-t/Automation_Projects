@@ -13,9 +13,7 @@ env/
 .env
 # PyCharm IDE Specific files and configurations
 .idea/
-#Local test test_data containing credentials
-test-data/local/
-test-data/
+
 # Test Reports, HTML dashboards, and execution logs
 report.html
 reports/

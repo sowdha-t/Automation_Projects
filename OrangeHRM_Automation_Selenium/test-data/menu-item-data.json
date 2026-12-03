@@ -1,0 +1,58 @@
+{
+  "admin_menu_items" : [
+    "Admin","PIM","Leave","Time","Recruitment","My Info","Performance","Dashboard"
+  ],
+  "employee_menu_items": [
+    "Leave","Time"
+  ],
+   "admin_user_menu_navigation": [
+        {
+            "menu_name": "Admin",
+            "expected_url": "/admin/viewSystemUsers",
+            "expected_header": "Admin",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "PIM",
+            "expected_url": "/pim/viewEmployeeList",
+            "expected_header": "PIM",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Leave",
+            "expected_url": "/leave/viewLeaveList",
+            "expected_header": "Leave",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Time",
+            "expected_url": "/time/viewEmployeeTimesheet",
+            "expected_header": "Time",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Recruitment",
+            "expected_url": "/recruitment/viewCandidates",
+            "expected_header": "Recruitment",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "My Info",
+            "expected_url": "/pim/viewPersonalDetails",
+            "expected_header": "PIM",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Performance",
+            "expected_url": "/performance/searchEvaluatePerformanceReview",
+            "expected_header": "Performance",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Dashboard",
+            "expected_url": "/dashboard/index",
+            "expected_header": "Dashboard",
+            "validation_type": "navigation"
+        }
+    ]
+}
