@@ -1,5 +1,3 @@
-from operator import contains
-
 from pages.dashboard_page import DashboardPage
 import pytest
 from pathlib import Path
@@ -37,8 +35,8 @@ def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data)
         f"Expected url:{admin_user_navigation_data['expected_url']} is not in the navigation url"
 
     """ Am Commenting out - as this is extra validation which i feel not required for this TC"""
-    #page_header_title = dashboard_page.get_page_header_title()
-    #print(f"page_header_title: {page_header_title}")
-    #assert page_header_title.strip() == admin_user_navigation_data["expected_header"], \
-     #   f"Expected header title:{admin_user_navigation_data["expected_header"]} is not in the header of the page"
+    page_header_title = dashboard_page.get_page_header_title()
+    print(f"page_header_title: {page_header_title}")
+    assert page_header_title.strip() == admin_user_navigation_data["expected_header"], \
+        f"Expected header title:{admin_user_navigation_data["expected_header"]} is not in the header of the page"
 
