@@ -10,7 +10,7 @@ from utils.json_reader import JsonReader
 emp_data_filepath = Path(__file__).resolve().parent.parent / "test-data" / "new-employee-data.json"
 new_emp_data = JsonReader.read_json(emp_data_filepath)
 
-@pytest.mark.wip
+
 @pytest.mark.parametrize("new_emp_details_test_data",[new_emp_data["new_employee"]])
 def test_create_user_validate_in_user_management(logged_in_user,get_config,new_emp_details_test_data,new_emp_password):
     #create a new employee

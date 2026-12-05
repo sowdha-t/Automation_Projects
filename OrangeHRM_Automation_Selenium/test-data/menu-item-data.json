@@ -2,9 +2,6 @@
   "admin_menu_items" : [
     "Admin","PIM","Leave","Time","Recruitment","My Info","Performance","Dashboard"
   ],
-  "employee_menu_items": [
-    "Leave","Time"
-  ],
    "admin_user_menu_navigation": [
         {
             "menu_name": "Admin",

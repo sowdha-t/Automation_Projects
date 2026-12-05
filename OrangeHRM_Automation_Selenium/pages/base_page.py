@@ -24,5 +24,13 @@ class BasePage:
     def get_list_of_elements(self,locator):
         return self.wait.until(EC.visibility_of_all_elements_located(locator))
 
+    def wait_for_url_contains(self,expected_url):
+        self.wait.until(EC.url_contains(expected_url))
+
+    def get_text(self,locator):
+        element = self.find_visible(locator)
+        return element.text
+
+
 
 
