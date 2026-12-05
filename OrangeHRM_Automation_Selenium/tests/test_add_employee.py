@@ -8,7 +8,7 @@ from utils.json_reader import JsonReader
 emp_data_filepath = Path(__file__).resolve().parent.parent / "test-data" / "new-employee-data.json"
 new_emp_data = JsonReader.read_json(emp_data_filepath)
 
-@pytest.mark.wip
+
 @pytest.mark.parametrize("new_emp_details_test_data",[new_emp_data["new_employee"]],ids=["New Employee Creation"])
 def test_create_employee_and_validate_login(driver,valid_admin_credentials,new_emp_password,
                                             get_config,new_emp_details_test_data):
@@ -19,8 +19,8 @@ def test_create_employee_and_validate_login(driver,valid_admin_credentials,new_e
 
     dashboard_page = DashboardPage(driver)
     dashboard_url = get_config.get("urls","dashboard_url")
-    pim_url = get_config.get("urls","PIM_url")
     dashboard_page.verify_navigation_url(dashboard_url)
+    pim_url = get_config.get("urls", "PIM_url")
 
     dashboard_page.click_menu_item("PIM")
     dashboard_page.verify_navigation_url(pim_url)

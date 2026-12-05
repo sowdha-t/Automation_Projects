@@ -60,7 +60,6 @@ class AddEmployeePage(BasePage):
         self.type_text(self._middle_name_field, middle_name)
         self.type_text(self._last_name_field, last_name)
 
-
         self.click(self._create_login_details_toggle_link)
         if self.is_create_login_details_enabled():
             self.type_text(self._username_field, username)
