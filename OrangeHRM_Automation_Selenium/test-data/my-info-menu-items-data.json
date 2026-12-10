@@ -1,0 +1,64 @@
+{
+  "my_info_menu_navigation": [
+        {
+            "menu_name": "Personal Details",
+            "expected_url": "/pim/viewPersonalDetails",
+            "expected_header": "Personal Details",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Contact Details",
+            "expected_url": "/pim/contactDetails",
+            "expected_header": "Contact Details",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Emergency Contacts",
+            "expected_url": "/pim/viewEmergencyContacts",
+            "expected_header": "Assigned Emergency Contacts",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Dependents",
+            "expected_url": "/pim/viewDependents",
+            "expected_header": "Assigned Dependents",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Immigration",
+            "expected_url": "/pim/viewImmigration",
+            "expected_header": "Assigned Immigration Records",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Job",
+            "expected_url": "/pim/viewJobDetails",
+            "expected_header": "Job Details",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Salary",
+            "expected_url": "/pim/viewSalaryList",
+            "expected_header": "Assigned Salary Components",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Report-to",
+            "expected_url": "/pim/viewReportToDetails",
+            "expected_header": "Report to",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Qualifications",
+            "expected_url": "/pim/viewQualifications",
+            "expected_header": "Qualifications",
+            "validation_type": "navigation"
+        },
+        {
+            "menu_name": "Memberships",
+            "expected_url": "/pim/viewMemberships",
+            "expected_header": "Assigned Memberships",
+            "validation_type": "navigation"
+        }
+    ]
+}
