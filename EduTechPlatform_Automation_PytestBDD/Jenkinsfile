@@ -1,0 +1,112 @@
+pipeline{
+    agent any
+        options {
+            buildDiscarder(logRotator
+            (   numToKeepStr: '2',
+                artifactNumToKeepStr : '2'
+
+            )
+            )
+
+        }
+
+        stages{
+            stage('Checkout'){
+                steps{
+                    echo "Fetching the EduTech Platform Automation Project Repository"
+                    checkout scm
+
+                }
+            }
+
+            stage('Setup Python Environment'){
+                steps{
+                    dir('EduTechPlatform_Automation_PytestBDD'){
+                        bat '''
+                            if not exist .venv (
+                                python -m venv .venv
+                                )
+                            '''
+
+                    }
+                }
+            }
+
+            stage('Install Dependencies'){
+                steps{
+                    dir('EduTechPlatform_Automation_PytestBDD'){
+                        bat '''
+                            .venv\\Scripts\\python -m pip install -r requirements.txt
+                        '''
+                    }
+                }
+            }
+
+            stage('Prepare Report Directory'){
+                steps{
+                    dir('EduTechPlatform_Automation_PytestBDD'){
+                        bat 'if not exist reports\\html mkdir reports\\html'
+
+                    }
+                }
+
+            }
+            stage('Run Automation Scripts'){
+                steps{
+                    dir('EduTechPlatform_Automation_PytestBDD'){
+                        withCredentials([
+                        file(credentialsId: 'eduTech-env', variable: 'ENV_FILE')
+                        ]) {
+                               script {
+                                    bat '''
+                                        echo checking credential file availability
+                                        if exist "%ENV_FILE%" (
+                                            echo credentials file found
+                                         )
+                                        else (
+                                            echo credentials file is not found
+                                            exit /b 1
+                                        )
+
+                                    '''
+                                    try{
+                                        bat 'copy /Y %ENV_FILE% ".env"'
+                                        bat '.venv\\Scripts\\python -m pytest'
+                                    } finally{
+                                        bat 'if exist .env del .env'
+                                    }
+                                }
+
+                        }
+                    }
+
+                }
+            }
+
+        }
+
+        post{
+            always{
+                archiveArtifacts (artifacts: 'EduTechPlatform_Automation_PytestBDD/reports/**/*',
+                allowEmptyArchive : true)
+
+                publishHTML([
+                    reportDir : 'EduTechPlatform_Automation_PytestBDD/reports/html',
+                    reportFiles : 'report.html',
+                    reportName : 'Pytest-BDD EduTech Platform Automation Test Report',
+                    keepAll: true,
+                    alwaysLinkToLastBuild: true,
+                    allowMissing:true
+                ])
+
+                allure([
+                    includeProperties:false,
+                    results: [[path:'EduTechPlatform_Automation_PytestBDD/reports/allure-results']]
+                ])
+
+            }
+
+        }
+
+
+}
