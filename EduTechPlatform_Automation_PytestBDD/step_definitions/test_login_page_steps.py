@@ -20,7 +20,6 @@ def submit_login(login_page):
 
 @then('the user logged in and redirected to dashboard page')
 def verify_successful_login(login_page,valid_credentials):
-    time.sleep(4)
     email_from_profile = login_page.get_profile_email_details()
     assert email_from_profile == valid_credentials[0]
     print(login_page.get_page_title())

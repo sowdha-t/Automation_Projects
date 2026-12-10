@@ -45,12 +45,14 @@ def click_signup_button(home_page):
 def navigate_to_signup_page(home_page,url):
     print(home_page.get_current_url())
     print(home_page.get_current_url())
+    home_page.wait_for_url_contains(url)
     assert url in home_page.get_current_url()
 
 @then(parsers.parse('the user navigates to "{register_url}" successfully'))
 def navigate_to_signup_page(home_page,register_url):
     print(home_page.get_current_url())
     print(home_page.get_current_url())
+    home_page.wait_for_url_contains(register_url)
     assert register_url in home_page.get_current_url()
 
 @then("the register page should load properly")
