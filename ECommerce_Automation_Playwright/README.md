@@ -241,10 +241,12 @@ Potential future improvements include-
   independence and stability.
 - Controlled retries for intermittent failures, while investigating
   and fixing root causes.
-- JUnit XML publishing for Jenkins test trend visualisation.
+
 - Allure reporting.
 - Further framework architecture and maintainability review.
+
 Project Goal
+
 The goal of this project is to demonstrate a maintainable Python
 Playwright automation framework and its integration into a Jenkins CI
 workflow, from source-code checkout and environment setup through
