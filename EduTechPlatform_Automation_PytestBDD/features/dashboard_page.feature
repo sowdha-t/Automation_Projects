@@ -5,7 +5,7 @@ Feature: Guvi Dashboard page
   Background:
     Given the user is logged in with the valid credentials from configuration
 
-    Scenario:TestCase_08: Main menu items are displyed
+    Scenario:TestCase_08: Main menu items are displayed
       Then the following menu items should be visible
       | menu_item   |
       | Courses     |
