@@ -1,8 +1,11 @@
+import allure
 import pytest
 import os
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+from selenium.webdriver.edge.options import Options as EdgeOptions
 
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
@@ -29,8 +32,32 @@ def driver(request):
         options.add_argument("--disable-extensions")
         if headless:
             options.add_argument("--headless=new")
+            options.add_argument("--window-size=1920,1080")
         driver = webdriver.Chrome(options=options)
-    driver.maximize_window()
+
+    elif browser == "firefox":
+        options = FirefoxOptions()
+        if headless:
+            options.add_argument("--headless")
+            options.add_argument("--width=1920")
+            options.add_argument("--height=1080")
+        driver = webdriver.Firefox(options=options)
+
+    elif browser == "edge":
+        options = EdgeOptions()
+        options.add_argument("--disable-gpu")
+        options.add_argument("--disable-extensions")
+        if headless:
+            options.add_argument("--headless=new")
+            options.add_argument("--window-size=1920,1080")
+        driver = webdriver.Edge(options=options)
+
+    else:
+        raise ValueError(f"Unsupported browser: {browser}. Use chrome or firefox or edge")
+
+    if not headless:
+        driver.maximize_window()
+    request.node.driver = driver
     yield driver
     driver.quit()
 
@@ -71,3 +98,18 @@ def valid_credentials():
 @pytest.fixture(scope="function")
 def dashboard_page(driver):
     return DashboardPage(driver)
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    #On failure attach the screenshot to allure report
+    outcome = yield
+    report = outcome.get_result()
+    #setup is included because pytest-bdd runs Given steps as fixture
+    if report.when in("setup", "call") and report.failed:
+        driver = getattr(item, "driver",None)
+        if driver:
+            try:
+                allure.attach(driver.get_screenshot_as_png(),
+                              name="failure_screenshot", attachment_type=allure.attachment_type.PNG)
+            except Exception:
+                pass

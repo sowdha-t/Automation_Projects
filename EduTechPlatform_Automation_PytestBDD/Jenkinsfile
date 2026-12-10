@@ -60,23 +60,22 @@ pipeline{
                         ]) {
                                script {
                                     bat '''
-                                        echo checking credential file availability
-                                        if exist "%ENV_FILE%" (
-                                            echo credentials file found
-                                         )
-                                        else (
-                                            echo credentials file is not found
-                                            exit /b 1
+                                      echo checking credential file availability
+                                         if exist "%ENV_FILE%" (
+                                             echo credentials file found
+                                        ) else (
+                                             echo credentials file is not found
+                                             exit /b 1
                                         )
+                                      '''
+                                      try {
+                                            bat 'copy /Y "%ENV_FILE%" ".env"'
+                                            bat '.venv\\Scripts\\python -m pytest --headless'
+                                      } finally {
+                                            bat 'if exist .env del .env'
+                                      }
 
-                                    '''
-                                    try{
-                                        bat 'copy /Y %ENV_FILE% ".env"'
-                                        bat '.venv\\Scripts\\python -m pytest'
-                                    } finally{
-                                        bat 'if exist .env del .env'
-                                    }
-                                }
+                               }
 
                         }
                     }

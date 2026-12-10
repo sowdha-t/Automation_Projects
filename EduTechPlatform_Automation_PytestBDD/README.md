@@ -9,7 +9,7 @@ An end-to-end UI test automation framework for the EdTech platform [guvi.in](htt
 - **BDD with Gherkin** – scenarios written in plain English (`.feature` files) and mapped to Python step definitions
 - **Page Object Model** – locators and page actions separated from test logic
 - **Data-driven testing** – invalid login cases read from a CSV file through `Scenario Outline`
-- **Cross-browser** – Chrome, Firefox, Edge and Safari via a `--browser` option, plus `--headless` mode
+- **Cross-browser** – Chrome, Firefox, Edge via a `--browser` option, plus `--headless` mode
 - **Config management** – non-secret settings in `config.ini`, credentials in `.env`
 - **Reusable utilities** – config reader, CSV reader, logger and common wait helpers
 - **Reporting** – Allure reports with a screenshot attached automatically on failure
