@@ -7,14 +7,16 @@ Feature: Guvi Dashboard page
 
     Scenario:TestCase_08: Main menu items are displayed
       Then the following menu items should be visible
-      | menu_item   |
-      | Courses     |
-      | LIVE Classes|
-      | Practice    |
+      | menu_item    |
+      | LIVE Classes |
+      | Courses      |
+      | Practice     |
+
 
     Scenario: TestCase_09: Dobby Guvi Assistant is present
       Then the Dobby Guvi Assistant should be displayed
 
+    @logout
     Scenario:  TestCase_10 - Logout redirects the user out of the dashboard
       When the user clicks the Logout Option
       Then the user should be logged out
