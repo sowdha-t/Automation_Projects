@@ -42,6 +42,7 @@ class LoginPage(BasePage):
         self.click_element(self.__submit_button)
 
     def wait_for_profile_image(self):
+        self.find_visible(self.__profile_image)
         self.click_element(self.__profile_image)
 
     def get_profile_email_details(self):

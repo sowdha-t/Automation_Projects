@@ -12,11 +12,9 @@ Feature: Guvi Dashboard page
       | LIVE Classes|
       | Practice    |
 
-    @skip
     Scenario: TestCase_09: Dobby Guvi Assistant is present
       Then the Dobby Guvi Assistant should be displayed
 
-    @skip
     Scenario:  TestCase_10 - Logout redirects the user out of the dashboard
       When the user clicks the Logout Option
       Then the user should be logged out

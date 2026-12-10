@@ -14,7 +14,7 @@ Feature: EduTech App GUVI Home Page
 
       Examples:
       |title|
-      |HCL GUVI \| Learn to code in your native language|
+      |HCL GUVI \| Learn Coding in Your Native Language Online|
 
     Scenario: TestCase_03: Login button is visible and clickable
       Then the login button should be visible
