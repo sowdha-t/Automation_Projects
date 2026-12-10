@@ -6,7 +6,7 @@ scenarios('../features/login_page.feature')
 
 @given('the user is on the login page')
 def navigate_to(login_page,login_url):
-    print(f"sowdha:{login_url}")
+    print(f"Login URL:{login_url}")
     login_page.navigate_to_login_page(login_url)
 
 @when('the user enters valid credentials from configuration')

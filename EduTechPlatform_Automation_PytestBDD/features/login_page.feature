@@ -6,7 +6,7 @@ Feature: Guvi Login
   Background:
     Given the user is on the login page
 
-    @login
+    @login @wip
     Scenario: TestCase_06: Login with valid credentials
       When the user enters valid credentials from configuration
       And the user clicks the submit button
