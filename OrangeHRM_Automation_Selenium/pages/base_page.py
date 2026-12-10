@@ -31,6 +31,9 @@ class BasePage:
         element = self.find_visible(locator)
         return element.text
 
+    def wait_for_invisible(self,locator):
+        self.wait.until(EC.invisibility_of_element(locator))
+
 
 
 

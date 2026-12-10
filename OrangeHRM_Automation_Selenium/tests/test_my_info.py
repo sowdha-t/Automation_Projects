@@ -10,7 +10,6 @@ my_info_menu_item_data_file_path = Path(__file__).resolve().parent.parent / "tes
 my_info_menu_item_data = JsonReader.read_json(my_info_menu_item_data_file_path)
 my_info_sub_menu_items = my_info_menu_item_data["my_info_menu_navigation"]
 
-@pytest.mark.wip
 @pytest.mark.parametrize("my_info_menu_items", [my_info_sub_menu_items])
 def test_my_info_menu_items_navigation(logged_in_user, my_info_menu_items,get_config):
     my_info_page = MyInfoPage(logged_in_user)
