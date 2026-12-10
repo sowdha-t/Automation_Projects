@@ -46,6 +46,7 @@ pipeline{
                 steps{
                     dir('EduTechPlatform_Automation_PytestBDD'){
                         bat 'if not exist reports\\html mkdir reports\\html'
+                        bat 'if not exist reports\\allure-results mkdir reports\\allure-results'
 
                     }
                 }
