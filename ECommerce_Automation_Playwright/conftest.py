@@ -1,5 +1,4 @@
 # conftest.py
-import base64
 from pathlib import Path
 import pytest_html
 import pytest
@@ -56,13 +55,10 @@ def pytest_runtest_makereport(item,call):
             screenshot_dir.mkdir(parents=True,exist_ok=True)
 
             screenshot_path = screenshot_dir / f"{item.name}.png"
-            page.screenshot(path = str(screenshot_path))
+            page.screenshot(path=str(screenshot_path))
             print(f"failure screenshot saved to {screenshot_path}")
 
-            with open(screenshot_path, "rb") as image_file:
-                image_data = base64.b64encode(image_file.read()).decode("utf-8")
-
-            if hasattr(report,"extras"):
-                report.extras.append(pytest_html.extras.png(image_data))
-            else:
-                report.extras = [pytest_html.extras.png(image_data)]
+            report.extras = getattr(report, "extras", [])
+            report.extras.append(
+                pytest_html.extras.image(str(screenshot_path))
+            )
