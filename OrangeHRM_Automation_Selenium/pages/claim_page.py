@@ -27,6 +27,15 @@ class ClaimPage(BasePage):
         self._claim_currency = (By.XPATH,"//label[normalize-space()='Currency']/parent::div//following-sibling::div/input")
         self._claim_remarks = (By.XPATH, "//label[normalize-space()='Remarks']/parent::div//following-sibling::div/textarea")
 
+        #Add expenses locator
+        self._add_expenses_button = (By.XPATH,"//h6[text()='Expenses']/following-sibling::button[normalize-space()='Add']")
+        self._expense_type_field_dropdown = (By.XPATH,"//label[normalize-space()='Expense Type']/parent::div/following-sibling::div//div[contains(@class,'oxd-select-text-input')]")
+        self._expense_amount_field = (By.XPATH,"//label[normalize-space()='Amount']/parent::div//following-sibling::div/input")
+        self._expense_date_field = (By.CSS_SELECTOR,"input[placeholder='yyyy-dd-mm']")
+        self._expense_notes_field = (By.XPATH,"//label[text()='Note']/parent::div/following-sibling::div/textarea")
+        self._expense_save_button = (By.XPATH,"//button[normalize-space()='Save']")
+
+
     def select_currency_dropdown(self,claim_currency_type):
         xpath_for_currency_type = f"//div[@role='option']/span[normalize-space()='{claim_currency_type}']"
         self.click(self._currency_field_dropdown)
@@ -39,6 +48,12 @@ class ClaimPage(BasePage):
         claim_event_locator = (By.XPATH, xpath_for_claim_event)
         self.click(claim_event_locator)
 
+    def select_claim_expense_type_dropdown(self,expense_type):
+        xpath_for_expense_type = f"//div[@role='option']/span[normalize-space()='{expense_type}']"
+        self.click(self._expense_type_field_dropdown)
+        expense_type_locator = (By.XPATH, xpath_for_expense_type)
+        self.click(expense_type_locator)
+
     def click_submit_claim_tab(self):
         self.click(self._submit_claim_tab)
 
@@ -46,11 +61,6 @@ class ClaimPage(BasePage):
         claim_event = emp_claim_details["claim_event"]
         claim_currency_type = emp_claim_details["claim_currency"]
         claim_remarks = emp_claim_details["claim_remarks"]
-
-        #Add Expenses for the claim request
-        claim_expense_type = emp_claim_details["claim_expense_type"]
-        claim_expense_amount = emp_claim_details["claim_expense_amount"]
-        claim_expense_date = emp_claim_details["claim_expense_date"]
 
         #Attachments for the claim request
         claim_attachment_receipt_bill = emp_claim_details["claim_attachment_receipt_bill"]
@@ -98,6 +108,32 @@ class ClaimPage(BasePage):
         )
 
         return self.get_input_value(self._claim_reference_id)
+
+    def add_expenses(self,emp_claim_details):
+        # Add Expenses for the claim request
+        claim_expense_type = emp_claim_details["claim_expense_type"]
+        claim_expense_amount = emp_claim_details["claim_expense_amount"]
+        claim_expense_date = emp_claim_details["claim_expense_date"]
+        claim_expense_description = emp_claim_details["claim_expense_description"]
+
+        self.click(self._add_expenses_button)
+        self.select_claim_expense_type_dropdown(claim_expense_type)
+        self.type_text(self._expense_date_field,claim_expense_date)
+        self.type_text(self._expense_amount_field,claim_expense_amount)
+        self.type_text(self._expense_notes_field,claim_expense_description)
+
+        self.click(self._expense_save_button)
+        toast_message = self.get_toast_message()
+
+        # getting expense details records
+        self.wait_for_url_contains("/claim/submitClaim/id")
+
+
+    def add_attachments(self,attachment_details):
+        pass
+
+    def submit_claim_request(self,submitted_claim_request_details):
+        pass
 
 
 

@@ -28,3 +28,12 @@ def test_claim_request_e2e_flow(driver,logged_in_employee_user,emp_claim_details
     #Submitting claim request
     submitted_claim_request_details = claim_page.create_claim_request(emp_claim_details)
     assert submitted_claim_request_details["claim_status"] == "Initiated"
+    assert submitted_claim_request_details["claim_event"] == emp_claim_details["claim_event"]
+    assert submitted_claim_request_details["claim_currency"] == emp_claim_details["claim_currency"]
+    assert submitted_claim_request_details["claim_remarks"] == emp_claim_details["claim_remarks"]
+
+    reference_id = submitted_claim_request_details["reference_id"]
+
+    submitted_expense_details = claim_page.add_expenses(emp_claim_details)
+
+
