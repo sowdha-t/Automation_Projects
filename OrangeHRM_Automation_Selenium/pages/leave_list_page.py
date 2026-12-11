@@ -47,38 +47,38 @@ class LeaveListPage(BasePage):
         self.find_visible(target_locator)
         self.click(target_locator)
 
-    def get_user_leave_record_details(self,username,old_rows):
+    def get_user_leave_record_details(self, username, old_rows):
         if old_rows:
             self.wait.until(EC.staleness_of(old_rows[0]))
+
         all_leave_records = self.get_list_of_elements(self._all_leave_records)
         leave_details = []
+
+        clean_username = " ".join(username.split())
+
         for leave_record in all_leave_records:
-            cells = leave_record.find_elements(*self._all_row_cells)
-            username_from_table = cells[2].text.strip()
-            date_from_table = cells[1].text.strip()
-            print(f"date_from_table:{date_from_table}")
-            print("cell text-",username_from_table)
-            print("username passed-",username)
-            clean_username = " ".join(username.split())
-            clean_username_from_table = " ".join(username_from_table.split())
-            if clean_username_from_table == clean_username:
-                print(f"username:{username} leave record found")
-                leave_details.append(
-                    {
-                        "leave_date": cells[1].text,
-                        "username": cells[2].text,
-                        "leave_type": cells[3].text,
-                        "leave_balance": cells[4].text,
-                        "leave_taken": cells[5].text,
-                        "leave_status": cells[6].text,
-                        "leave_comment": cells[7].text
-                    }
-                 )
+            cells = leave_record.find_elements(
+                By.XPATH, ".//div[@role='cell']"
+            )
+
+            username_from_table = " ".join(cells[2].text.split())
+
+            if username_from_table == clean_username:
+                leave_details.append({
+                    "leave_date": cells[1].text,
+                    "username": cells[2].text,
+                    "leave_type": cells[3].text,
+                    "leave_balance": cells[4].text,
+                    "leave_taken": cells[5].text,
+                    "leave_status": cells[6].text,
+                    "leave_comment": cells[7].text
+                })
+
         return leave_details
 
     def verify_leave_record_exists(self,assigned_leave_details):
         assigned_leave_type = assigned_leave_details["leave_type"]
-        assigned_leave_date = assigned_leave_details["leave_date"]
+        #assigned_leave_date = assigned_leave_details["leave_date"]
         assigned_leave_status = assigned_leave_details["leave_status"]
         username = assigned_leave_details["username"]
         #click the Leave list tab

@@ -8,10 +8,10 @@
         "toast_message": "Successfully Saved"
     },
     "leave_record_details" : {
-        "username" : "Christopher  Mcmillan",
-        "leave_date" : "2026-23-12",
+        "username" : "Amelia  Brown",
+        "leave_date" : "2026-15-12",
         "leave_type" : "CAN - Personal",
-        "leave_comments" : "scheduled leave given"
+        "leave_comments" : "leave comment - 2"
 
     }
 }
