@@ -7,7 +7,7 @@ from pathlib import Path
 from pages.user_management_page import UserManagementPage
 from utils.json_reader import JsonReader
 
-emp_data_filepath = Path(__file__).resolve().parent.parent / "test-data" / "new-employee-data.json"
+emp_data_filepath = Path(__file__).resolve().parent.parent / "test-data" / "employee-data.json"
 new_emp_data = JsonReader.read_json(emp_data_filepath)
 
 

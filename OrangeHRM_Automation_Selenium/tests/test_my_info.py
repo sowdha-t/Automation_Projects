@@ -11,9 +11,9 @@ my_info_menu_item_data = JsonReader.read_json(my_info_menu_item_data_file_path)
 my_info_sub_menu_items = my_info_menu_item_data["my_info_menu_navigation"]
 
 @pytest.mark.parametrize("my_info_menu_items", [my_info_sub_menu_items])
-def test_my_info_menu_items_navigation(logged_in_user, my_info_menu_items,get_config):
-    my_info_page = MyInfoPage(logged_in_user)
-    dashboard_page = DashboardPage(logged_in_user)
+def test_my_info_menu_items_navigation(logged_in_admin_user, my_info_menu_items,get_config):
+    my_info_page = MyInfoPage(logged_in_admin_user)
+    dashboard_page = DashboardPage(logged_in_admin_user)
     #click the MyInfo page
     my_info_url = get_config.get("urls", "admin_url")
     dashboard_page.click_menu_item("My Info")

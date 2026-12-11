@@ -1,0 +1,29 @@
+{
+    "new_employee": {
+        "first_name": "Selenium",
+        "middle_name" : "Automation",
+        "last_name": "Tester",
+        "username_prefix": "auto_user_",
+        "password": "from_env_file",
+        "toast_message": "Successfully Saved"
+    },
+    "leave_record_details" : {
+        "username" : "Amelia  Brown",
+        "leave_date" : "2026-15-12",
+        "leave_type" : "CAN - Personal",
+        "leave_comments" : "leave comment - 2"
+
+    },
+     "valid_emp_details_for_claim" : {
+        "username" : "saiharan",
+        "claim_event" : "Accommodation",
+        "claim_currency" : "Indian Rupee",
+        "claim_remarks" : "For Team Outing",
+       "claim_expense_type":"Accommodation",
+       "claim_expense_amount" : "1500",
+       "claim_expense_date" : "2026-01-12",
+       "claim_attachment_receipt_bill" : "receipt-bill.png",
+       "claim_attachment_receipt_bill_comment" : "Attached the receipt bill for accomodation"
+
+    }
+}

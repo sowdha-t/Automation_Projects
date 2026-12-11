@@ -35,7 +35,15 @@ def valid_admin_credentials():
     valid_user = os.getenv("ADMIN_USER")
     valid_password = os.getenv("ADMIN_PASSWORD")
     if not valid_user or not valid_password:
-        pytest.fail("Valid Credentials are not provided in the env file")
+        pytest.fail("Valid Credentials for admin are not provided in the env file")
+    return valid_user, valid_password
+
+@pytest.fixture(scope="session")
+def valid_employee_credentials():
+    valid_user = os.getenv("EMPLOYEE_USER")
+    valid_password = os.getenv("EMPLOYEE_PASSWORD")
+    if not valid_user or not valid_password:
+        pytest.fail("Valid Credentials for employees are not provided in the env file")
     return valid_user, valid_password
 
 @pytest.fixture(scope="session")
@@ -46,9 +54,17 @@ def new_emp_password():
     return new_emp_password
 
 @pytest.fixture(scope="function")
-def logged_in_user(driver,valid_admin_credentials):
+def logged_in_admin_user(driver,valid_admin_credentials):
     username , password = valid_admin_credentials[0],valid_admin_credentials[1]
-    print(f"Logging in as user: {username}")
+    print(f"Logging in as admin user: {username}")
     login_page = LoginPage(driver)
     login_page.login(username,password)
+    return driver
+
+@pytest.fixture(scope="function")
+def logged_in_employee_user(driver,valid_employee_credentials):
+    username , password = valid_employee_credentials[0],valid_employee_credentials[1]
+    print(f"Logging in as employee user: {username}")
+    login_page = LoginPage(driver)
+    login_page.login(username, password)
     return driver
