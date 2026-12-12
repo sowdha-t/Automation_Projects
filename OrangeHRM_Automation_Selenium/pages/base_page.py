@@ -38,6 +38,8 @@ class BasePage:
         element = self.find_visible(locator)
         return element.get_attribute("value")
 
+    def verify_navigation_url(self, expected_url):
+        self.wait.until(EC.url_contains(expected_url))
 
 
 

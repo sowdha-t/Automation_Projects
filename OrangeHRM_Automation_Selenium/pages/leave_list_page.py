@@ -17,7 +17,7 @@ class LeaveListPage(BasePage):
         self._leave_status_field = (By.XPATH,"//label[normalize-space()='Show Leave with Status']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
         self._all_leave_records = (By.XPATH,"//div[@class='oxd-table-card']")
-        self._all_row_cells = (By.XPATH,"//div[@role='cell']")
+        self._all_row_cells = (By.XPATH,".//div[@role='cell']")
         self._search_button = (By.XPATH, "//button[normalize-space()='Search']")
         self._leave_records_header_text = (By.XPATH, "//div[@class='orangehrm-header-container']//span")
 

@@ -57,8 +57,7 @@ class DashboardPage(BasePage):
 
         return menu_items_status
 
-    def verify_navigation_url(self, expected_url):
-        self.wait.until(EC.url_contains(expected_url))
+
 
     def get_page_header_title(self):
         locator = self.find_visible(self._page_header_title)

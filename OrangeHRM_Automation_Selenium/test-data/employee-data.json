@@ -18,13 +18,13 @@
         "username" : "saiharan",
         "claim_event" : "Accommodation",
         "claim_currency" : "Indian Rupee",
-        "claim_remarks" : "For Team Outing",
+        "claim_remarks" : "meeting",
        "claim_expense_type":"Accommodation",
-       "claim_expense_amount" : "1500",
-       "claim_expense_date" : "2026-01-12",
-       "claim_expense_description" : "Expense is for team outing accomodation",
-       "claim_attachment_receipt_bill" : "receipt-bill.png",
-       "claim_attachment_receipt_bill_comment" : "Attached the receipt bill for accomodation"
+       "claim_expense_amount" : "200",
+       "claim_expense_date" : "2026-19-12",
+       "claim_expense_description" : "Expense is for team meeting",
+       "claim_attachment_receipt_bill_file" : "test-data/attachment_bill.png",
+       "claim_attachment_receipt_bill_comment" : "Attached the receipt bill"
 
     }
 }
