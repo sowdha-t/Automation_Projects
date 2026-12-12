@@ -12,7 +12,6 @@ valid_emp_data = JsonReader.read_json(emp_data_filepath)
 valid_emp_details_for_claim = valid_emp_data["valid_emp_details_for_claim"]
 
 
-@pytest.mark.wip
 @pytest.mark.parametrize("emp_claim_details",[valid_emp_details_for_claim],ids=["Claim Request submission for valid employee"])
 def test_claim_request_e2e_flow(logged_in_employee_user,emp_claim_details):
     #preconditions for this Test- Valid employee user should logged in
