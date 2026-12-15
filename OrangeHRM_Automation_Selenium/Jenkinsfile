@@ -18,7 +18,7 @@ pipeline {
             steps{
                 dir('OrangeHRM_Automation_Selenium'){
                     bat '''
-                        if not exist.venv (
+                        if not exist .venv (
                             python -m venv .venv
                         )
 
@@ -65,10 +65,10 @@ pipeline {
                                     )
                                 '''
                             try {
-                                bat 'copy /Y"%ENV_FILE%" ".env"'
+                                bat 'copy /Y "%ENV_FILE%" ".env"'
                                 bat '.venv\\Scripts\\python -m pytest'
                             } finally {
-                                bat 'if exist .env del.env'
+                                bat 'if exist .env del .env'
                             }
                         }
 
@@ -83,7 +83,7 @@ post{
     always {
         archiveArtifacts(
             artifacts : 'OrangeHRM_Automation_Selenium/reports/**/*',
-            allowEmptyArchive : True
+            allowEmptyArchive : true
         )
         publishHTML([
             reportDir : 'OrangeHRM_Automation_Selenium/reports/html',
