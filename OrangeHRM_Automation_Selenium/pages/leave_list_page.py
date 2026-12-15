@@ -9,6 +9,7 @@ class LeaveListPage(BasePage):
         #locators
         #filling only the necessary fields
         self._leave_list_tab = (By.LINK_TEXT, "Leave List")
+        self._more_tab = (By.XPATH, "//span[normalize-space()='More']")
         self._employee_name_field = (By.CSS_SELECTOR, "input[placeholder='Type for hints...']")
         self._searching_locator = (By.XPATH, "//div[@role='option' and normalize-space()='Searching....']")
 
@@ -20,6 +21,19 @@ class LeaveListPage(BasePage):
         self._all_row_cells = (By.XPATH,".//div[@role='cell']")
         self._search_button = (By.XPATH, "//button[normalize-space()='Search']")
         self._leave_records_header_text = (By.XPATH, "//div[@class='orangehrm-header-container']//span")
+
+
+    def click_leave_navigation_tab(self, locator):
+
+        elements = self.driver.find_elements(*locator)
+
+        # Check whether the requested tab is directly visible
+        if not any(element.is_displayed() for element in elements):
+            # Open More menu
+            self.click(self._more_tab)
+
+        # Click the requested tab
+        self.click(locator)
 
 
     def select_leave_status(self,leave_status):
@@ -82,7 +96,7 @@ class LeaveListPage(BasePage):
         assigned_leave_status = assigned_leave_details["leave_status"]
         username = assigned_leave_details["username"]
         #click the Leave list tab
-        self.click(self._leave_list_tab)
+        self.click_leave_navigation_tab(self._leave_list_tab)
 
         self.select_leave_status(assigned_leave_status)
         self.select_leave_type(assigned_leave_type)
