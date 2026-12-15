@@ -24,20 +24,21 @@ def test_menu_items_verification(logged_in_user,menu_list):
         assert status["is_clickable"], f"{menu_name} is not clickable"
 
 
-@pytest.mark.parametrize("admin_user_navigation_data",admin_user_navigation_data,ids=lambda x:x["menu_name"])
+@pytest.mark.parametrize("admin_user_navigation_data",[admin_user_navigation_data])
 def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data):
     dashboard_page = DashboardPage(logged_in_user)
-    print("menu name",admin_user_navigation_data["menu_name"])
-    dashboard_page.click_menu_item(admin_user_navigation_data["menu_name"])
-    dashboard_page.verify_navigation_url(admin_user_navigation_data["expected_url"])
-    print("Dashboard page current url:",{dashboard_page.driver.current_url})
-    assert admin_user_navigation_data["expected_url"] in dashboard_page.driver.current_url, \
-        f"Expected url:{admin_user_navigation_data['expected_url']} is not in the navigation url"
+    for menu in admin_user_navigation_data:
+        print("menu name",menu["menu_name"])
+        dashboard_page.click_menu_item(menu["menu_name"])
+        dashboard_page.verify_navigation_url(menu["expected_url"])
+        print("Dashboard page current url:",{dashboard_page.driver.current_url})
+        assert menu["expected_url"] in dashboard_page.driver.current_url, \
+            f"Expected url:{menu['expected_url']} is not in the navigation url"
 
-    page_header_title = dashboard_page.get_page_header_title()
-    print(f"page_header_title: {page_header_title}")
-    assert page_header_title.strip() == admin_user_navigation_data["expected_header"], \
-        f"Expected header title:{admin_user_navigation_data["expected_header"]} is not in the header of the page"
+        page_header_title = dashboard_page.get_page_header_title()
+        print(f"page_header_title: {page_header_title}")
+        assert page_header_title.strip() == menu["expected_header"], \
+            f"Expected header title:{menu["expected_header"]} is not in the header of the page"
 
 def verify_logged_in_user(logged_in_user):
     dashboard_page = DashboardPage(logged_in_user)
