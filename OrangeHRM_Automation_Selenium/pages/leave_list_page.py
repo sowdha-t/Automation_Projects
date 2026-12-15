@@ -17,7 +17,7 @@ class LeaveListPage(BasePage):
         self._leave_status_field = (By.XPATH,"//label[normalize-space()='Show Leave with Status']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
         self._all_leave_records = (By.XPATH,"//div[@class='oxd-table-card']")
-        self._all_row_cells = (By.XPATH,"//div[@role='cell']")
+        self._all_row_cells = (By.XPATH,".//div[@role='cell']")
         self._search_button = (By.XPATH, "//button[normalize-space()='Search']")
         self._leave_records_header_text = (By.XPATH, "//div[@class='orangehrm-header-container']//span")
 
@@ -41,44 +41,44 @@ class LeaveListPage(BasePage):
         self.type_text(emp_name_input_locator,username)
 
         self.wait_for_invisible(self._searching_locator)
-        xpath_for_target_locator = f"//div[@role='option']//span[contains(text(),'{username}')]"
+        xpath_for_target_locator = f"//div[@role='option']//span[contains(normalize-space(),'{username}')]"
         target_locator = (By.XPATH, xpath_for_target_locator)
         print(target_locator)
         self.find_visible(target_locator)
         self.click(target_locator)
 
-    def get_user_leave_record_details(self,username,old_rows):
+    def get_user_leave_record_details(self, username, old_rows):
         if old_rows:
             self.wait.until(EC.staleness_of(old_rows[0]))
+
         all_leave_records = self.get_list_of_elements(self._all_leave_records)
         leave_details = []
+
+        clean_username = " ".join(username.split())
+
         for leave_record in all_leave_records:
-            cells = leave_record.find_elements(*self._all_row_cells)
-            username_from_table = cells[2].text.strip()
-            date_from_table = cells[1].text.strip()
-            print(f"date_from_table:{date_from_table}")
-            print("cell text-",username_from_table)
-            print("username passed-",username)
-            clean_username = " ".join(username.split())
-            clean_username_from_table = " ".join(username_from_table.split())
-            if clean_username_from_table == clean_username:
-                print(f"username:{username} leave record found")
-                leave_details.append(
-                    {
-                        "leave_date": cells[1].text,
-                        "username": cells[2].text,
-                        "leave_type": cells[3].text,
-                        "leave_balance": cells[4].text,
-                        "leave_taken": cells[5].text,
-                        "leave_status": cells[6].text,
-                        "leave_comment": cells[7].text
-                    }
-                 )
+            cells = leave_record.find_elements(
+                By.XPATH, ".//div[@role='cell']"
+            )
+
+            username_from_table = " ".join(cells[2].text.split())
+
+            if username_from_table == clean_username:
+                leave_details.append({
+                    "leave_date": cells[1].text,
+                    "username": cells[2].text,
+                    "leave_type": cells[3].text,
+                    "leave_balance": cells[4].text,
+                    "leave_taken": cells[5].text,
+                    "leave_status": cells[6].text,
+                    "leave_comment": cells[7].text
+                })
+
         return leave_details
 
     def verify_leave_record_exists(self,assigned_leave_details):
         assigned_leave_type = assigned_leave_details["leave_type"]
-        assigned_leave_date = assigned_leave_details["leave_date"]
+        #assigned_leave_date = assigned_leave_details["leave_date"]
         assigned_leave_status = assigned_leave_details["leave_status"]
         username = assigned_leave_details["username"]
         #click the Leave list tab

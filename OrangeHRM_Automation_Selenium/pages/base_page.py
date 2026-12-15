@@ -34,6 +34,12 @@ class BasePage:
     def wait_for_invisible(self,locator):
         self.wait.until(EC.invisibility_of_element(locator))
 
+    def get_input_value(self, locator):
+        element = self.find_visible(locator)
+        return element.get_attribute("value")
+
+    def verify_navigation_url(self, expected_url):
+        self.wait.until(EC.url_contains(expected_url))
 
 
 

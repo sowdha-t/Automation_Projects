@@ -7,7 +7,7 @@ from pages.leave_list_page import LeaveListPage
 from utils.json_reader import JsonReader
 from pathlib import Path
 
-data_file_path = Path(__file__).resolve().parent.parent / "test-data" / "new-employee-data.json"
+data_file_path = Path(__file__).resolve().parent.parent / "test-data" / "employee-data.json"
 file_data = JsonReader.read_json(data_file_path)
 leave_details_record_data = file_data["leave_record_details"]
 
@@ -15,7 +15,8 @@ leave_details_record_data = file_data["leave_record_details"]
 @pytest.mark.parametrize("leave_details_data",[leave_details_record_data],ids=["Assign leave to valid employee"])
 def test_assign_leave_e2e_flow(logged_in_user,leave_details_data):
     #preconditions for this test
-    #valid employee and he should have leave balance and date should be in the condition allowed in leave entitlement
+    #valid employee and he should have leave balance
+    # and date should be in the condition allowed in leave entitlement
     user_name = leave_details_data["username"]
     #Go to leave page
     dashboard_page = DashboardPage(logged_in_user)
@@ -54,10 +55,10 @@ def test_assign_leave_e2e_flow(logged_in_user,leave_details_data):
                 record["leave_type"] == assigned_leave_type
                 and record["leave_date"] == assigned_leave_date
                 and record["leave_status"].split(" (")[0] == assigned_leave_status
-                and " ".join(record["username"].split())
-                == " ".join(user_name.split())
+                and " ".join(record["username"].split())== " ".join(user_name.split())
         )
     ]
+    print("Matching records:",matching_records)
     assert matching_records, "Expected leave record was not found"
 
     actual_record = matching_records[0]
@@ -74,6 +75,3 @@ def test_assign_leave_e2e_flow(logged_in_user,leave_details_data):
     assert actual_status == assigned_leave_status
 
     assert actual_record["leave_comment"] == leave_details_data["leave_comments"]
-    
-
-
