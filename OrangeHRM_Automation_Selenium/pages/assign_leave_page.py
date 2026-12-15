@@ -8,7 +8,8 @@ class AssignLeavePage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
         #locators
-        self._assign_leave_tab = (By.PARTIAL_LINK_TEXT,"Assign Leave")
+        self._assign_leave_tab = (By.LINK_TEXT,"Assign Leave")
+        self._more_tab = (By.XPATH, "//span[normalize-space()='More']")
         self._employee_name_field = (By.CSS_SELECTOR,"input[placeholder='Type for hints...']")
         self._searching_locator = (By.XPATH, "//div[@role='option' and normalize-space()='Searching....']")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div//following-sibling::div")
@@ -19,9 +20,18 @@ class AssignLeavePage(BasePage):
         self._assign_button = (By.XPATH,"//button[contains(normalize-space(),'Assign')]")
         self._success_toast_message = (By.CSS_SELECTOR, ".oxd-toast-content--success .oxd-text--toast-message")
 
+    def click_assign_leave_tab(self):
+        assign_leave = self.driver.find_elements(
+            *self._assign_leave_tab
+        )
+        if not any(element.is_displayed() for element in assign_leave):
+            self.click(self._more_tab)
+
+        self.click(self._assign_leave_tab)
+
 
     def assign_leave(self,leave_details_record):
-        self.click(self._assign_leave_tab)
+        self.click_assign_leave_tab()
         assigned_leave_details = {}
         username = leave_details_record["username"]
         leave_type = leave_details_record["leave_type"]
