@@ -8,7 +8,7 @@ class AssignLeavePage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
         #locators
-        self._assign_leave_tab = (By.LINK_TEXT,"Assign Leave")
+        self._assign_leave_tab = (By.PARTIAL_LINK_TEXT,"Assign Leave")
         self._employee_name_field = (By.CSS_SELECTOR,"input[placeholder='Type for hints...']")
         self._searching_locator = (By.XPATH, "//div[@role='option' and normalize-space()='Searching....']")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div//following-sibling::div")
