@@ -39,6 +39,14 @@ def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data)
     assert page_header_title.strip() == admin_user_navigation_data["expected_header"], \
         f"Expected header title:{admin_user_navigation_data["expected_header"]} is not in the header of the page"
 
+def verify_logged_in_user(logged_in_user):
+    dashboard_page = DashboardPage(logged_in_user)
+    dashboard_page.verify_navigation_url("/dashboard")
+    assert "/dashboard" in dashboard_page.driver.current_url
+    actual_profile_name = dashboard_page.get_profile_name_in_dashboard()
+    print(f"profile_name: {actual_profile_name}")
+
+
 @pytest.mark.smoke
 def test_verify_logout_functionality(logged_in_user):
     dashboard_page = DashboardPage(logged_in_user)

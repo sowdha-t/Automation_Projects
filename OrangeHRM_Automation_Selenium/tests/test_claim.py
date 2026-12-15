@@ -46,7 +46,7 @@ def test_claim_request_e2e_flow(logged_in_employee_user,emp_claim_details):
     view_claim_request_details = view_claim_page.search_claim_request(reference_id)
     print(view_claim_request_details)
     assert len(view_claim_request_details) == 1
-    today_date = datetime.today().strftime("%Y-%m-%d")
+    today_date = datetime.today().strftime("%Y-%d-%m")
     assert view_claim_request_details[0]["claim_event_ref_id"] == reference_id
     assert view_claim_request_details[0]["claim_event_status"] == "Submitted"
     assert view_claim_request_details[0]["claim_event_submitted_date"] == today_date

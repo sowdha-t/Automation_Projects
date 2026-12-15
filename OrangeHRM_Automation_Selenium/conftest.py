@@ -1,4 +1,5 @@
 import os
+import pytest_html
 
 from pages.login_page import LoginPage
 from utils.config_reader import ConfigReader
@@ -12,19 +13,50 @@ def get_config():
     return ConfigReader()
 
 @pytest.fixture(scope="function")
-def driver(get_config):
+def driver(get_config,request):
     browser = get_config.get("settings","browser")
     base_url = get_config.get("urls","base_url")
+    headless = get_config.get_bool("settings","headless")
     if browser == "chrome":
-        driver = webdriver.Chrome()
+        options = webdriver.ChromeOptions()
+        options.page_load_strategy = "eager"
+        options.add_argument("--disable-gpu")
+        options.add_argument("--disable-extensions")
+        if headless:
+            options.add_argument("--headless=new")
+            options.add_argument("--window-size=1920,1080")
+
+        driver = webdriver.Chrome(options=options)
+
     elif browser == "firefox":
-        driver = webdriver.Firefox()
+        options = webdriver.FirefoxOptions()
+        if headless:
+            options.add_argument("--headless")
+            options.add_argument("--width=1920")
+            options.add_argument("--height=1080")
+
+        driver = webdriver.Firefox(options=options)
+
+    elif browser == "edge":
+        options = webdriver.EdgeOptions()
+        options.add_argument("--disable-gpu")
+        options.add_argument("--disable-extensions")
+
+        if headless:
+            options.add_argument("--headless-new")
+            options.add_argument("--window-size=1920,1080")
+
+        driver = webdriver.Edge(options=options)
+
     else:
-        raise ValueError(f"Unsupported browser: {browser}")
+        raise ValueError(f"Unsupported browser: {browser} Use chrome, firefox or edge")
+
+    if not headless:
+        driver.maximize_window()
 
     try:
+        request.node.driver = driver
         driver.get(base_url)
-        driver.maximize_window()
         yield driver
     finally:
         driver.quit()
@@ -54,7 +86,7 @@ def new_emp_password():
     return new_emp_password
 
 @pytest.fixture(scope="function")
-def logged_in_admin_user(driver,valid_admin_credentials):
+def logged_in_user(driver,valid_admin_credentials):
     username , password = valid_admin_credentials[0],valid_admin_credentials[1]
     print(f"Logging in as admin user: {username}")
     login_page = LoginPage(driver)
@@ -68,3 +100,30 @@ def logged_in_employee_user(driver,valid_employee_credentials):
     login_page = LoginPage(driver)
     login_page.login(username, password)
     return driver
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when == "call" and report.failed:
+
+        # Retrieve the Selenium driver fixture
+        driver = item.funcargs.get("driver")
+
+        if driver:
+            try:
+                # Capture screenshot as Base64
+                screenshot_base64 = driver.get_screenshot_as_base64()
+                # Retrieve existing report extras
+                extras = getattr(report, "extras", [])
+                # Attach screenshot to HTML report
+                extras.append(
+                    pytest_html.extras.png(screenshot_base64)
+                )
+
+                report.extras = extras
+
+            except Exception as e:
+                print(f"screenshot capture failed: {e}")
+                pass

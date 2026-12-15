@@ -41,7 +41,7 @@ class LeaveListPage(BasePage):
         self.type_text(emp_name_input_locator,username)
 
         self.wait_for_invisible(self._searching_locator)
-        xpath_for_target_locator = f"//div[@role='option']//span[contains(text(),'{username}')]"
+        xpath_for_target_locator = f"//div[@role='option']//span[contains(normalize-space(),'{username}')]"
         target_locator = (By.XPATH, xpath_for_target_locator)
         print(target_locator)
         self.find_visible(target_locator)

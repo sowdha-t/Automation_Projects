@@ -16,4 +16,7 @@ class ConfigReader:
     def get_int(self,section,key):
         return self.config_obj.getint(section,key)
 
+    def get_bool(self,section,key):
+        return self.config_obj.getboolean(section,key)
+
 

@@ -8,10 +8,10 @@
         "toast_message": "Successfully Saved"
     },
     "leave_record_details" : {
-        "username" : "Amelia  Brown",
-        "leave_date" : "2026-15-12",
+        "username" : "sai haran",
+        "leave_date" : "2026-21-12",
         "leave_type" : "CAN - Personal",
-        "leave_comments" : "leave comment - 2"
+        "leave_comments" : "scheduled leave-2"
 
     },
      "valid_emp_details_for_claim" : {
@@ -21,7 +21,7 @@
         "claim_remarks" : "meeting",
        "claim_expense_type":"Accommodation",
        "claim_expense_amount" : "200",
-       "claim_expense_date" : "2026-19-12",
+       "claim_expense_date" : "2026-11-12",
        "claim_expense_description" : "Expense is for team meeting",
        "claim_attachment_receipt_bill_file" : "test-data/attachment_bill.png",
        "claim_attachment_receipt_bill_comment" : "Attached the receipt bill"
