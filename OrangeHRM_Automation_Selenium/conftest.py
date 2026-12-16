@@ -27,6 +27,7 @@ def driver(get_config,request):
             options.add_argument("--window-size=1920,1080")
 
         driver = webdriver.Chrome(options=options)
+        driver.set_window_size(1920, 1080)
 
     elif browser == "firefox":
         options = webdriver.FirefoxOptions()
@@ -36,6 +37,7 @@ def driver(get_config,request):
             options.add_argument("--height=1080")
 
         driver = webdriver.Firefox(options=options)
+        driver.set_window_size(1920, 1080)
 
     elif browser == "edge":
         options = webdriver.EdgeOptions()
@@ -47,6 +49,7 @@ def driver(get_config,request):
             options.add_argument("--window-size=1920,1080")
 
         driver = webdriver.Edge(options=options)
+        driver.set_window_size(1920, 1080)
 
     else:
         raise ValueError(f"Unsupported browser: {browser} Use chrome, firefox or edge")

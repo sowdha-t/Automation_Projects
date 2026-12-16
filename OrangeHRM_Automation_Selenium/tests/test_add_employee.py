@@ -54,6 +54,7 @@ def test_create_employee_and_validate_login(driver,valid_admin_credentials,new_e
 
     print(dashboard_page.driver.current_url)
     print(dashboard_page.driver.title)
+    dashboard_page.wait_for_url_contains("/dashboard")
     assert "/dashboard" in dashboard_page.driver.current_url
 
     expected_profile_name = f"{new_emp["first_name"]} {new_emp["last_name"]}"
