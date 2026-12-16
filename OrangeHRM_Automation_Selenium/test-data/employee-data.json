@@ -10,8 +10,8 @@
     "leave_record_details" : {
         "username" : "sai haran",
         "leave_date" : "2026-21-12",
-        "leave_type" : "CAN - Personal",
-        "leave_comments" : "scheduled leave-2"
+        "leave_type" : "US - Personal",
+        "leave_comments" : "scheduled leave"
 
     },
      "valid_emp_details_for_claim" : {

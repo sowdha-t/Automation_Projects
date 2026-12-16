@@ -17,6 +17,10 @@ class LeaveListPage(BasePage):
         #self._to_date_field = (By.XPATH,"//label[text()='From Date']//parent::div/following-sibling::div//input")
         self._leave_status_field = (By.XPATH,"//label[normalize-space()='Show Leave with Status']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div/following-sibling::div//div[contains(@class, 'oxd-select-text')]")
+        self._leave_type_listbox = (
+            By.CSS_SELECTOR,
+            "div[role='listbox'].oxd-select-dropdown"
+        )
         self._all_leave_records = (By.XPATH,"//div[@class='oxd-table-card']")
         self._all_row_cells = (By.XPATH,".//div[@role='cell']")
         self._search_button = (By.XPATH, "//button[normalize-space()='Search']")
@@ -45,8 +49,33 @@ class LeaveListPage(BasePage):
     def select_leave_type(self,leave_type):
         self.click(self._leave_type_dropdown)
         xpath_for_leave_type= f"//div[@role='option']/span[text()='{leave_type}']"
-        print(f"leave_type:{leave_type},XPATH:{xpath_for_leave_type}")
-        self.click((By.XPATH, xpath_for_leave_type))
+        listbox = self.wait.until(
+            EC.visibility_of_element_located(self._leave_type_listbox)
+        )
+        print(self.driver.execute_script("""
+            const el = document.querySelector(
+                'div[role="listbox"].oxd-select-dropdown'
+            );
+
+            return {
+                scrollHeight: el.scrollHeight,
+                clientHeight: el.clientHeight,
+                scrollTop: el.scrollTop,
+                overflowY: getComputedStyle(el).overflowY
+            };
+        """))
+        option_locator = (By.XPATH, xpath_for_leave_type)
+        option = self.wait.until(EC.presence_of_element_located(option_locator))
+        #self.driver.execute_Script("argument[0].parentElement.scrollIntoView(block: 'nearest');", option)
+        # Scroll the dropdown container to the option
+        self.driver.execute_script("""
+                const container = arguments[0];
+                const option = arguments[1];
+
+                container.scrollTop =
+                    option.offsetTop - container.offsetTop;
+            """, listbox, option)
+        self.click(option_locator)
 
 
     def select_emp_name_from_autocomplete_dropdown(self,username):

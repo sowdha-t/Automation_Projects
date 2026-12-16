@@ -26,7 +26,7 @@ def test_assign_leave_e2e_flow(logged_in_user,leave_details_data):
     #add the leave entitlement to the user
 
     leave_entitlements_page = LeaveEntitlementsPage(logged_in_user)
-    entitlement_details = leave_entitlements_page.add_leave_entitlement(user_name)
+    entitlement_details = leave_entitlements_page.add_leave_entitlement(leave_details_data)
     print(entitlement_details)
 
     #Now assign leave

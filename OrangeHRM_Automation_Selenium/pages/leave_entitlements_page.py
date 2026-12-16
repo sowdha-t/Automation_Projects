@@ -14,6 +14,10 @@ class LeaveEntitlementsPage(BasePage):
         self._employee_name_field = (By.CSS_SELECTOR,"input[placeholder='Type for hints...']")
         self._searching_locator = (By.XPATH,"//div[@role='option' and normalize-space()='Searching....']")
         self._leave_type_dropdown = (By.XPATH, "//label[text()='Leave Type']/parent::div//following-sibling::div")
+        self._leave_type_listbox = (
+            By.CSS_SELECTOR,
+            "div[role='listbox'].oxd-select-dropdown"
+        )
         self._leave_period_field = (By.XPATH,"//label[text()='Leave Period']/parent::div//following-sibling::div")
         self._entitlement_field = (By.XPATH,"//label[text()='Entitlement']/parent::div//following-sibling::div/input")
         self._search_button = (By.XPATH, "//button[normalize-space()='Save']")
@@ -30,7 +34,10 @@ class LeaveEntitlementsPage(BasePage):
     def click_search(self):
         self.click(self._search_button)
 
-    def add_leave_entitlement(self,username,leave_type="CAN - Personal",entitlement_days="10"):
+    def add_leave_entitlement(self,leave_details_data):
+        username = leave_details_data["username"]
+        leave_type = leave_details_data["leave_type"]
+        entitlement_days = "10"
         self.click_entitlement_tab()
         self.click_add_entitlement_menu_item()
         self.select_emp_name_from_autocomplete_dropdown(username)
@@ -59,7 +66,35 @@ class LeaveEntitlementsPage(BasePage):
     def select_leave_type(self,leave_type):
         self.click(self._leave_type_dropdown)
         xpath_for_leave_type= f"//div[@role='option']/span[text()='{leave_type}']"
-        self.click((By.XPATH, xpath_for_leave_type))
+        listbox = self.wait.until(
+            EC.visibility_of_element_located(self._leave_type_listbox)
+        )
+        print(f"XPATH for leave type: {xpath_for_leave_type}")
+        print(self.driver.execute_script("""
+            const el = document.querySelector(
+                'div[role="listbox"].oxd-select-dropdown'
+            );
+
+            return {
+                scrollHeight: el.scrollHeight,
+                clientHeight: el.clientHeight,
+                scrollTop: el.scrollTop,
+                overflowY: getComputedStyle(el).overflowY
+            };
+        """))
+        option_locator = (By.XPATH, xpath_for_leave_type)
+        option = self.wait.until(EC.presence_of_element_located(option_locator))
+        #self.driver.execute_Script("argument[0].parentElement.scrollIntoView(block: 'nearest');", option)
+        # Scroll the dropdown container to the option
+        self.driver.execute_script("""
+                const container = arguments[0];
+                const option = arguments[1];
+
+                container.scrollTop =
+                    option.offsetTop - container.offsetTop;
+            """, listbox, option)
+
+        self.click(option_locator)
 
 
 
