@@ -13,13 +13,13 @@ sheet_name = "login_data"
 login_test_data=ExcelReader.read_excel(excel_file_path,sheet_name)
 
 @pytest.mark.smoke
-def test_home_url_accessibility(driver):
+def test_home_url_accessibility_TC_02(driver):
     assert driver.title == "OrangeHRM"
     assert "orangehrmlive.com" in driver.current_url
 
 
 @pytest.mark.smoke
-def test_login_fields_visibility(driver):
+def test_login_fields_visibility_TC_03(driver):
     login_page = LoginPage(driver)
     assert login_page.is_username_field_visible(), \
         "Username field is not visible"
@@ -31,7 +31,7 @@ def test_login_fields_visibility(driver):
         "Password field is not enabled"
 
 @pytest.mark.parametrize("login_data", login_test_data, ids=[data["Test Case"] for data in login_test_data])
-def test_login_functionality(driver, login_data,get_config):
+def test_login_functionality_TC_01(driver, login_data,get_config):
     login_page = LoginPage(driver)
     username = login_data["Username"]
     password_value = login_data["Password"]

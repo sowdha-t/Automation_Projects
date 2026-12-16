@@ -13,7 +13,7 @@ leave_details_record_data = file_data["leave_record_details"]
 
 @pytest.mark.wip
 @pytest.mark.parametrize("leave_details_data",[leave_details_record_data],ids=["Assign leave to valid employee"])
-def test_assign_leave_e2e_flow(logged_in_user,leave_details_data):
+def test_assign_leave_e2e_flow_TC_09(logged_in_user,leave_details_data):
     #preconditions for this test
     #valid employee and he should have leave balance
     # and date should be in the condition allowed in leave entitlement

@@ -10,7 +10,7 @@ new_emp_data = JsonReader.read_json(emp_data_filepath)
 
 
 @pytest.mark.parametrize("new_emp_details_test_data",[new_emp_data["new_employee"]],ids=["New Employee Creation"])
-def test_create_employee_and_validate_login(driver,valid_admin_credentials,new_emp_password,
+def test_create_employee_and_validate_login_TC_05(driver,valid_admin_credentials,new_emp_password,
                                             get_config,new_emp_details_test_data):
     username = valid_admin_credentials[0]
     password = valid_admin_credentials[1]

@@ -12,7 +12,7 @@ new_emp_data = JsonReader.read_json(emp_data_filepath)
 
 
 @pytest.mark.parametrize("new_emp_details_test_data",[new_emp_data["new_employee"]])
-def test_create_user_validate_in_user_management(logged_in_user,get_config,new_emp_details_test_data,new_emp_password):
+def test_create_user_validate_in_user_management_TC_06(logged_in_user,get_config,new_emp_details_test_data,new_emp_password):
     #create a new employee
 
     dashboard_page = DashboardPage(logged_in_user)

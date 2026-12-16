@@ -9,7 +9,7 @@ admin_user_menu_list = menu_item_data["admin_menu_items"]
 admin_user_navigation_data = menu_item_data["admin_user_menu_navigation"]
 
 @pytest.mark.parametrize("menu_list",[admin_user_menu_list],ids=["admin_user"])
-def test_menu_items_verification(logged_in_user,menu_list):
+def test_menu_items_verification_TC_04(logged_in_user,menu_list):
     dashboard_page = DashboardPage(logged_in_user)
     expected_menu_list = menu_list
     print(f"expected_menu_list: {expected_menu_list}")
@@ -25,7 +25,7 @@ def test_menu_items_verification(logged_in_user,menu_list):
 
 
 @pytest.mark.parametrize("admin_user_navigation_data",[admin_user_navigation_data])
-def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data):
+def test_verify_menu_items_navigation_TC_04(logged_in_user,admin_user_navigation_data):
     dashboard_page = DashboardPage(logged_in_user)
     for menu in admin_user_navigation_data:
         print("menu name",menu["menu_name"])
@@ -40,7 +40,8 @@ def test_verify_menu_items_navigation(logged_in_user,admin_user_navigation_data)
         assert page_header_title.strip() == menu["expected_header"], \
             f"Expected header title:{menu["expected_header"]} is not in the header of the page"
 
-def verify_logged_in_user(logged_in_user):
+@pytest.mark.smoke
+def test_verify_logged_in_user(logged_in_user):
     dashboard_page = DashboardPage(logged_in_user)
     dashboard_page.verify_navigation_url("/dashboard")
     assert "/dashboard" in dashboard_page.driver.current_url
