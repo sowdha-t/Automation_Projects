@@ -6,7 +6,7 @@ from pages.forgot_password_page import ForgotPasswordPage
     reason="OrangeHRM demo application does not send the password reset link",
     strict=True
 )
-def test_forgot_password_TC_07(driver, valid_admin_credentials):
+def test_forgot_password(driver, valid_admin_credentials):
     valid_username = valid_admin_credentials[0]
     forget_password_page = ForgotPasswordPage(driver)
     forget_password_page.click_forgot_password_link()

@@ -13,7 +13,7 @@ valid_emp_details_for_claim = valid_emp_data["valid_emp_details_for_claim"]
 
 
 @pytest.mark.parametrize("emp_claim_details",[valid_emp_details_for_claim],ids=["Claim Request submission for valid employee"])
-def test_claim_request_e2e_flow_TC_10(logged_in_employee_user,emp_claim_details):
+def test_claim_request_e2e_flow(logged_in_employee_user,emp_claim_details):
     #preconditions for this Test- Valid employee user should logged in
     user_name = emp_claim_details["username"]
     # Go to leave page
